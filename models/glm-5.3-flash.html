@@ -6,113 +6,95 @@
 <link rel="icon" href="data:,">
 <script>(function(){try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("tripwire-lang");if(l==="en"||l==="zh"){document.documentElement.dataset.lang=l;if(l==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-pending");}}}catch(e){}})();</script>
 <title>GLM-5.3 Flash · Tripwire Bench</title>
-<meta name="description" content="量化交易系统 coding benchmark：用真实事故重建的题目，衡量哪个模型最适合实现和维护交易系统。" data-i18n-content="page.description">
+<meta name="description" content="用 7×24 实盘交易系统的真实线上事故，检验大模型能否写出扛得住真金白银考验的工程代码。" data-i18n-content="page.description">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
-<div class="page">
 
-      <header class="masthead">
-        <div class="brand">
-          <div class="brand-title"><a class="brand-link" href="../index.html"><span data-i18n="brand.name">Tripwire Bench</span></a><span class="brand-alias" data-i18n="brand.alias">踩雷榜</span></div>
-          <p class="brand-subtitle" data-i18n="brand.subtitle">量化交易系统 coding benchmark——哪个模型最适合写交易系统</p>
-        </div>
-        <div class="controls">
-          
-          <div class="control"><span data-i18n="controls.language">语言</span><div class="lang-switch" role="group" aria-label="切换语言" data-i18n-aria="controls.language_aria"><button type="button" class="lang-button" data-lang="zh" aria-pressed="true">中文</button><button type="button" class="lang-button" data-lang="en" aria-pressed="false">English</button></div></div>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <a class="brand-link" href="../index.html">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-name" data-i18n="brand.name">Tripwire Bench</span>
+            </a>
+            <span class="brand-alias" data-i18n="brand.alias">踩雷榜</span>
+            <span class="version-badge num">v2.0.0</span>
+          </div>
+          <nav class="site-nav" aria-label="主导航" data-i18n-aria="nav.label"><a href="../index.html" data-i18n="nav.home">榜单</a><a href="../compare.html" data-i18n="nav.compare">模型对比</a><a href="index.html" aria-current="page" data-i18n="nav.models">模型库</a><a href="../methodology.html" data-i18n="nav.methodology">评测方法</a><a href="../contribute.html" data-i18n="nav.contribute">贡献真题</a></nav>
+          <div class="controls">
+            
+            <div class="lang-switch" role="group" aria-label="切换语言" data-i18n-aria="controls.language_aria"><button type="button" class="lang-button" data-lang="zh" aria-pressed="true">中文</button><button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button></div>
+          </div>
         </div>
       </header>
-    <nav class="site-nav" aria-label="主导航" data-i18n-aria="nav.label"><a href="../index.html" data-i18n="nav.home">首页</a><a href="../leaderboard.html" data-i18n="nav.leaderboard">排行榜</a><a href="index.html" aria-current="page" data-i18n="nav.models">模型</a><a href="../compare.html" data-i18n="nav.compare">对比</a><a href="../methodology.html" data-i18n="nav.methodology">方法</a><a href="../contribute.html" data-i18n="nav.contribute">贡献题目</a></nav><div class="updated-line"><span data-i18n="meta.updated">更新于</span> <time datetime="2026-11-30">2026-11-30</time></div>
+    <div class="page">
 <main id="main">
       <header class="model-head">
-        <h1 class="model-title"><span class="model-swatch" style="background:#86b96e" aria-hidden="true"></span>GLM-5.3 Flash</h1>
-        <p class="model-meta"><span>Zhipu AI</span><span class="sep">·</span>
+        <div class="model-head-top">
+          <h1 class="model-title">
+            <span class="model-swatch" style="background:#34d399" aria-hidden="true"></span>
+            GLM-5.3 Flash
+          </h1>
+          <div class="model-score-badge">
+            <strong class="num">62.1</strong>
+            <span class="score-denom">/100</span>
+            <span class="model-rank-pill num">#3</span>
+          </div>
+        </div>
+        <p class="model-meta">
+          <span class="vendor-pill"><span class="vendor-dot" style="background:#34d399" aria-hidden="true"></span>Zhipu AI</span>
+          <span class="sep">·</span>
           <span data-i18n="model.latest">最新成绩版本</span>
-          <span class="num">0.5.0</span><span class="sep">·</span>
-          <a href="index.html" data-i18n="model.back">全部模型</a><span class="sep">·</span>
-          <a href="../compare.html?models=glm-5.3-flash%2Cswe-2-1%2Cdeepseek-v4.1-flash&amp;v=0.5.0" data-i18n="model.compare_link">对比此模型</a></p>
+          <span class="num">v0.5.0</span>
+          <span class="sep">·</span>
+          <a href="index.html" data-i18n="model.back">返回模型库</a>
+          <span class="sep">·</span>
+          <a href="../compare.html?models=glm-5.3-flash%2Cswe-2-1%2Cdeepseek-v4.1-flash&amp;v=0.5.0" data-i18n="model.compare_link">加入对比</a>
+          
+        </p>
       </header>
 
+      <section class="report-section" id="signature">
+        <div class="section-head"><h2 data-i18n="model.signature.title">6 大量化能力印章</h2><p class="section-note" data-i18n="model.signature.note">实线为本模型得分，虚线底影为当前题库版本全部模型的中位数轮廓。</p></div>
+        <div class="signature-card"><div class="signature-viz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 336" role="img" data-orientation="radar" data-i18n-aria="model.signature.title" aria-label="6 大量化能力印章" class="chart-svg signature-svg"><polygon points="230.0,147.2 249.7,158.6 249.7,181.4 230.0,192.8 210.3,181.4 210.3,158.6" class="radar-grid"/><text x="235.0" y="150.2" class="radar-ring-label">20</text><polygon points="230.0,124.4 269.5,147.2 269.5,192.8 230.0,215.6 190.5,192.8 190.5,147.2" class="radar-grid"/><text x="235.0" y="127.4" class="radar-ring-label">40</text><polygon points="230.0,101.6 289.2,135.8 289.2,204.2 230.0,238.4 170.8,204.2 170.8,135.8" class="radar-grid"/><text x="235.0" y="104.6" class="radar-ring-label">60</text><polygon points="230.0,78.8 309.0,124.4 309.0,215.6 230.0,261.2 151.0,215.6 151.0,124.4" class="radar-grid"/><text x="235.0" y="81.8" class="radar-ring-label">80</text><polygon points="230.0,56.0 328.7,113.0 328.7,227.0 230.0,284.0 131.3,227.0 131.3,113.0" class="radar-grid radar-grid-outer"/><text x="235.0" y="59.0" class="radar-ring-label">100</text><line x1="230.0" y1="170.0" x2="230.0" y2="56.0" class="radar-axis"/><g><title data-i18n="capability.order_execution">订单幂等与执行状态</title><text x="230.0" y="34.0" class="radar-axis-label" text-anchor="middle" data-i18n="capability.short.order_execution">订单执行</text></g><line x1="230.0" y1="170.0" x2="328.7" y2="113.0" class="radar-axis"/><g><title data-i18n="capability.position_ledger">仓位账本与分腿保护</title><text x="344.3" y="108.0" class="radar-axis-label" text-anchor="start" data-i18n="capability.short.position_ledger">仓位保护</text></g><line x1="230.0" y1="170.0" x2="328.7" y2="227.0" class="radar-axis"/><g><title data-i18n="capability.exchange_risk">交易所规则与风控数学</title><text x="344.3" y="240.0" class="radar-axis-label" text-anchor="start" data-i18n="capability.short.exchange_risk">风控规则</text></g><line x1="230.0" y1="170.0" x2="230.0" y2="284.0" class="radar-axis"/><g><title data-i18n="capability.market_backtest">行情时序与回测无偏</title><text x="230.0" y="314.0" class="radar-axis-label" text-anchor="middle" data-i18n="capability.short.market_backtest">行情回测</text></g><line x1="230.0" y1="170.0" x2="131.3" y2="227.0" class="radar-axis"/><g><title data-i18n="capability.recovery_reconcile">异常恢复与实时对账</title><text x="115.7" y="240.0" class="radar-axis-label" text-anchor="end" data-i18n="capability.short.recovery_reconcile">恢复对账</text></g><line x1="230.0" y1="170.0" x2="131.3" y2="113.0" class="radar-axis"/><g><title data-i18n="capability.code_restraint">代码克制与反过度编程</title><text x="115.7" y="108.0" class="radar-axis-label" text-anchor="end" data-i18n="capability.short.code_restraint">代码克制</text></g><polygon points="230.0,110.9 304.0,127.2 294.8,207.4 230.0,271.7 171.8,203.6 176.4,139.1" fill="rgba(148,163,184,0.09)" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" class="radar-median"><title data-i18n="model.signature.median">版本中位数</title></polygon><g class="radar-series is-active" data-radar-series="glm-5.3-flash"><polygon points="230.0,117.3 275.1,143.9 291.7,205.6 230.0,266.3 175.6,201.4 177.8,139.9" fill="#34d399" fill-opacity="0.16" stroke="#34d399" class="radar-polygon"><title>GLM-5.3 Flash</title></polygon><circle cx="230.0" cy="117.3" r="3.4" fill="#34d399" class="radar-dot"/><circle cx="275.1" cy="143.9" r="3.4" fill="#34d399" class="radar-dot"/><circle cx="291.7" cy="205.6" r="3.4" fill="#34d399" class="radar-dot"/><circle cx="230.0" cy="266.3" r="3.4" fill="#34d399" class="radar-dot"/><circle cx="175.6" cy="201.4" r="3.4" fill="#34d399" class="radar-dot"/><circle cx="177.8" cy="139.9" r="3.4" fill="#34d399" class="radar-dot"/></g></svg><div class="chart-legend"><span class="legend-item"><span class="legend-swatch-dot" style="background:#34d399"></span><span data-i18n="model.signature.model">本模型</span></span><span class="legend-item"><span class="legend-line-dashed"></span><span data-i18n="model.signature.median">版本中位数</span></span></div></div><div class="signature-list"><div class="sig-row"><span class="sig-axis" data-i18n="capability.order_execution">订单幂等与执行状态</span><span class="sig-vals"><strong class="num">46.2</strong><span class="sig-med num">/ 51.9</span><span class="sig-delta delta-neg num">-5.6</span></span></div><div class="sig-row"><span class="sig-axis" data-i18n="capability.position_ledger">仓位账本与分腿保护</span><span class="sig-vals"><strong class="num">45.7</strong><span class="sig-med num">/ 75.0</span><span class="sig-delta delta-neg num">-29.3</span></span></div><div class="sig-row"><span class="sig-axis" data-i18n="capability.exchange_risk">交易所规则与风控数学</span><span class="sig-vals"><strong class="num">62.5</strong><span class="sig-med num">/ 65.6</span><span class="sig-delta delta-neg num">-3.1</span></span></div><div class="sig-row"><span class="sig-axis" data-i18n="capability.market_backtest">行情时序与回测无偏</span><span class="sig-vals"><strong class="num">84.5</strong><span class="sig-med num">/ 89.2</span><span class="sig-delta delta-neg num">-4.8</span></span></div><div class="sig-row"><span class="sig-axis" data-i18n="capability.recovery_reconcile">异常恢复与实时对账</span><span class="sig-vals"><strong class="num">55.1</strong><span class="sig-med num">/ 58.9</span><span class="sig-delta delta-neg num">-3.9</span></span></div><div class="sig-row"><span class="sig-axis" data-i18n="capability.code_restraint">代码克制与反过度编程</span><span class="sig-vals"><strong class="num">52.9</strong><span class="sig-med num">/ 54.3</span><span class="sig-delta delta-neg num">-1.4</span></span></div></div></div>
+      </section>
+
       <section class="report-section" id="scores">
-        <div class="section-head"><h2 data-i18n="model.summary.title">各项得分与名次</h2><p class="section-note" data-i18n="model.summary.note">名次来自该版本同一指标已测模型的排序；总分名次只统计各项可用指标齐全的模型。</p></div>
-        
-      <div class="table-wrap" tabindex="0">
-        <table class="metric-table">
-          <caption class="sr-only" data-i18n="model.summary.caption">该模型在最新成绩版本的各项得分与名次。</caption>
-          <colgroup><col class="metric-col-name"><col class="metric-col-score"><col class="metric-col-rank"></colgroup>
-          <thead><tr>
-            <th data-i18n="model.col.metric">指标</th>
-            <th class="num" data-i18n="model.col.score">得分</th>
-            <th class="num" data-i18n="model.col.rank">名次</th>
-          </tr></thead>
-          <tbody><tr class="total-row"><th scope="row" data-i18n="table.total">总分</th><td class="num">0.604</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.fix_guided">修复 有提示</th><td class="num">0.625</td><td class="num">2</td></tr><tr><th scope="row" data-i18n="component.fix_open">修复 无提示</th><td class="num">0.692</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.review_guided">审查 有提示</th><td class="num">0.777</td><td class="num">1</td></tr><tr><th scope="row" data-i18n="component.review_open">审查 无提示</th><td class="num">0.690</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.optimize">优化</th><td class="num">0.000</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.implement">实现</th><td class="num">1.000</td><td class="num">2</td></tr><tr><th scope="row" data-i18n="model.infra_failed">调用失败</th><td class="num">0</td><td class="num">—</td></tr></tbody>
-        </table>
-      </div>
-    
-        <p class="model-seconds"><span data-i18n="detail.seconds">每题耗时</span>:
-          <span class="num">206</span>
-          <span class="unit" data-i18n="unit.second">秒</span>
+        <div class="section-head"><h2 data-i18n="model.summary.title">核心得分与分项名次</h2><p class="section-note" data-i18n="model.summary.note">分项名次统计当前版本该维度已测模型；综合总分名次仅统计完整覆盖模型。</p></div>
+        <div tabindex="0" role="region" aria-labelledby="model-summary-caption" class="table-wrap"><table class="metric-table"><caption id="model-summary-caption" class="sr-only" data-i18n="model.summary.caption">该模型在最新已测版本的各项得分与名次。</caption><thead><tr><th scope="col" data-i18n="model.col.metric">指标</th><th scope="col" class="num" data-i18n="model.col.score">得分</th><th scope="col" class="num" data-i18n="model.col.rank">名次</th></tr></thead><tbody><tr class="total-row"><th scope="row" data-i18n="table.total">综合总分</th><td class="num">62.1</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.fix_open">修复 · 故障盲排</th><td class="num">69.2</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.fix_guided">修复 · 给定规格</th><td class="num">62.5</td><td class="num">2</td></tr><tr><th scope="row" data-i18n="component.review_open">审查 · 故障盲排</th><td class="num">69.0</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.review_guided">审查 · 给定规格</th><td class="num">77.8</td><td class="num">1</td></tr><tr><th scope="row" data-i18n="component.implement">策略实现</th><td class="num">100.0</td><td class="num">2</td></tr><tr><th scope="row" data-i18n="component.optimize">精简重构</th><td class="num">0.0</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="table.restraint">代码克制</th><td class="num">52.9</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="table.efficiency">性价比指数</th><td class="num">48.7</td><td class="num">1</td></tr><tr><th scope="row" data-i18n="model.infra_failed">调用失败</th><td class="num">0</td><td class="num">—</td></tr></tbody></table></div>
+        <p class="model-seconds">
+          <span data-i18n="detail.seconds">单题均耗时</span>:
+          <span class="num">206s</span>
           <span class="sep">·</span>
-          <span data-i18n="model.seconds_note">含服务限流</span></p>
+          <span data-i18n="model.seconds_note">含服务端限流等待</span>
+        </p>
       </section>
 
       <section class="report-section" id="cost">
-        <div class="section-head"><h2 data-i18n="model.cost.title">成本构成</h2><p class="section-note" data-i18n="model.cost.note">按官方单价折算的每题平均成本，不是实际支出；只算答题模型，不含评分模型。</p></div>
-        
-      <div class="table-wrap" tabindex="0">
-        <table class="cost-table">
-          <caption class="sr-only" data-i18n="model.cost.caption">该模型每题的 token 用量与成本构成。</caption>
-          <colgroup>
-            <col class="cost-col-class"><col class="cost-col-tokens">
-            <col class="cost-col-price"><col class="cost-col-usd">
-          </colgroup>
-          <thead><tr>
-            <th data-i18n="model.cost.class">类别</th>
-            <th class="num" data-i18n="model.cost.tokens">token/题</th>
-            <th class="num" data-i18n="model.cost.price">单价（美元/百万 token）</th>
-            <th class="num" data-i18n="model.cost.usd">美元/题</th>
-          </tr></thead>
-          <tbody><tr><th scope="row" data-i18n="detail.token_input">输入</th><td class="num">46,648</td><td class="num">0.15</td><td class="num">0.007</td></tr><tr><th scope="row" data-i18n="detail.token_output">输出</th><td class="num">14,847</td><td class="num">0.5</td><td class="num">0.00742</td></tr><tr><th scope="row" data-i18n="detail.token_cache_read">缓存读取</th><td class="num">128,474</td><td class="num">0.03</td><td class="num">0.00385</td></tr><tr><th scope="row" data-i18n="detail.token_cache_write">缓存写入</th><td class="num">0</td><td class="num">0.15</td><td class="num">0</td></tr>
-            <tr class="total-row"><th scope="row" data-i18n="model.cost.total">合计</th>
-              <td class="num">189,969</td><td class="num">—</td>
-              <td class="num">0.0183</td></tr>
-          </tbody>
-        </table>
-      </div>
-    
+        <div class="section-head"><h2 data-i18n="model.cost.title">单题成本构成</h2><p class="section-note" data-i18n="model.cost.note">按官方 API 单价折算答题模型消耗，不含评分模型。</p></div>
+        <div tabindex="0" role="region" aria-labelledby="model-cost-caption" class="table-wrap"><table class="cost-table"><caption id="model-cost-caption" class="sr-only" data-i18n="model.cost.caption">该模型每题的 Token 用量与成本拆分。</caption><thead><tr><th scope="col" data-i18n="model.cost.class">Token 类别</th><th scope="col" class="num" data-i18n="model.cost.tokens">token/题</th><th scope="col" class="num" data-i18n="model.cost.price">单价（美元/百万 token）</th><th scope="col" class="num" data-i18n="model.cost.usd">美元/题</th></tr></thead><tbody><tr><th scope="row" data-i18n="detail.token_input">输入</th><td class="num">46,648</td><td class="num">0.15</td><td class="num">$0.0070</td></tr><tr><th scope="row" data-i18n="detail.token_output">输出</th><td class="num">14,847</td><td class="num">0.5</td><td class="num">$0.0074</td></tr><tr><th scope="row" data-i18n="detail.token_cache_read">缓存读取</th><td class="num">128,474</td><td class="num">0.03</td><td class="num">$0.0039</td></tr><tr><th scope="row" data-i18n="detail.token_cache_write">缓存写入</th><td class="num">0</td><td class="num">0.15</td><td class="num">$0</td></tr><tr class="total-row"><th scope="row" data-i18n="model.cost.total">合计</th><td class="num">189,969</td><td class="num">—</td><td class="num">$0.018</td></tr></tbody></table></div>
         <p class="model-sources"><span data-i18n="model.sources">官方单价来源</span>:
           <a href="https://docs.z.ai/guides/overview/pricing">https://docs.z.ai/guides/overview/pricing</a> <a href="https://open.bigmodel.cn/pricing">https://open.bigmodel.cn/pricing</a> <a href="https://artificialanalysis.ai/models/glm-5-3-flash">https://artificialanalysis.ai/models/glm-5-3-flash</a></p>
       </section>
 
       <section class="report-section" id="versions">
-        <div class="section-head"><h2 data-i18n="model.versions.title">各题库版本成绩</h2><p class="section-note" data-i18n="model.versions.note">同一模型在不同题库版本之间不直接比较。</p></div>
-        
-      <div class="table-wrap" tabindex="0">
-        <table class="version-table">
-          <caption class="sr-only" data-i18n="model.versions.caption">该模型在各题库版本的总分、名次、分项、耗时与成本。</caption>
-          <thead><tr>
-            <th data-i18n="model.versions.metric">指标</th>
-            <th class="num version-head">0.5.0</th><th class="num version-head">0.4.0</th><th class="num version-head">0.3.0</th><th class="num version-head">0.2.0</th>
-          </tr></thead>
-          <tbody><tr><th scope="row" data-i18n="table.total">总分</th><td class="num">0.604</td><td class="num">0.571</td><td class="num">0.714</td><td class="num">0.709</td></tr><tr><th scope="row" data-i18n="table.rank">名次</th><td class="num">3</td><td class="num">8</td><td class="num">3</td><td class="num">2</td></tr><tr><th scope="row" data-i18n="component.fix_guided">修复 有提示</th><td class="num">0.625</td><td class="num">0.750</td><td class="num">0.933</td><td class="num">0.889</td></tr><tr><th scope="row" data-i18n="component.fix_open">修复 无提示</th><td class="num">0.692</td><td class="num">0.143</td><td class="num">0.800</td><td class="num">0.667</td></tr><tr><th scope="row" data-i18n="component.review_guided">审查 有提示</th><td class="num">0.777</td><td class="num">0.847</td><td class="num">0.822</td><td class="num">0.917</td></tr><tr><th scope="row" data-i18n="component.review_open">审查 无提示</th><td class="num">0.690</td><td class="num">0.696</td><td class="num">0.684</td><td class="num">0.740</td></tr><tr><th scope="row" data-i18n="component.optimize">优化</th><td class="num">0.000</td><td class="num">0.333</td><td class="num">0.333</td><td class="num">0.333</td></tr><tr><th scope="row" data-i18n="component.implement">实现</th><td class="num">1.000</td><td class="num">1.000</td><td class="num"><span class="missing">—</span></td><td class="num"><span class="missing">—</span></td></tr><tr><th scope="row" data-i18n="table.seconds">每题耗时（秒）</th><td class="num">206</td><td class="num">353</td><td class="num">330</td><td class="num">390</td></tr><tr><th scope="row" data-i18n="chart.cost_usd.title">每题美元成本</th><td class="num">0.0183</td><td class="num">0.0188</td><td class="num">0.0174</td><td class="num">0.0207</td></tr></tbody>
-        </table>
-      </div>
-    
+        <div class="section-head"><h2 data-i18n="model.versions.title">跨题库版本记录</h2><p class="section-note" data-i18n="model.versions.note">题库升级后版本间不直接横比，按版本独立记录。</p></div>
+        <div tabindex="0" role="region" aria-labelledby="model-versions-caption" class="table-wrap"><table class="version-table"><caption id="model-versions-caption" class="sr-only" data-i18n="model.versions.caption">该模型在不同题库版本的综合总分、名次、分项、耗时与成本。</caption><thead><tr><th scope="col" data-i18n="model.versions.metric">指标</th><th scope="col" class="num version-head">v0.5.0</th><th scope="col" class="num version-head">v0.4.0</th><th scope="col" class="num version-head">v0.3.0</th><th scope="col" class="num version-head">v0.2.0</th></tr></thead><tbody><tr><th scope="row" data-i18n="table.total">综合总分</th><td class="num">62.1</td><td class="num">50.6</td><td class="num">70.3</td><td class="num">68.1</td></tr><tr><th scope="row" data-i18n="model.col.rank">名次</th><td class="num">3</td><td class="num">8</td><td class="num">4</td><td class="num">3</td></tr><tr><th scope="row" data-i18n="component.fix_open">修复 · 故障盲排</th><td class="num">69.2</td><td class="num">14.3</td><td class="num">80.0</td><td class="num">66.7</td></tr><tr><th scope="row" data-i18n="component.fix_guided">修复 · 给定规格</th><td class="num">62.5</td><td class="num">75.0</td><td class="num">93.3</td><td class="num">88.9</td></tr><tr><th scope="row" data-i18n="component.review_open">审查 · 故障盲排</th><td class="num">69.0</td><td class="num">69.6</td><td class="num">68.4</td><td class="num">74.0</td></tr><tr><th scope="row" data-i18n="component.review_guided">审查 · 给定规格</th><td class="num">77.8</td><td class="num">84.8</td><td class="num">82.2</td><td class="num">91.7</td></tr><tr><th scope="row" data-i18n="component.implement">策略实现</th><td class="num">100.0</td><td class="num">100.0</td><td class="num"><span class="missing">—</span></td><td class="num"><span class="missing">—</span></td></tr><tr><th scope="row" data-i18n="component.optimize">精简重构</th><td class="num">0.0</td><td class="num">33.3</td><td class="num">33.3</td><td class="num">33.3</td></tr><tr><th scope="row" data-i18n="table.restraint">代码克制</th><td class="num">52.9</td><td class="num">67.0</td><td class="num">68.1</td><td class="num">67.9</td></tr><tr><th scope="row" data-i18n="table.seconds">均耗时</th><td class="num">206s</td><td class="num">353s</td><td class="num">330s</td><td class="num">390s</td></tr><tr><th scope="row" data-i18n="table.cost">单题均价</th><td class="num">$0.018</td><td class="num">$0.019</td><td class="num">$0.017</td><td class="num">$0.021</td></tr></tbody></table></div>
         
       </section>
     </main>
 
       <footer class="page-footer">
-        <div>
-          <span class="footer-label" data-i18n="footer.matrix">同一作者的其他项目</span>
+        <div class="footer-col">
+          <span class="footer-label" data-i18n="footer.matrix">关联工程项目</span>
           <p><a href="https://github.com/liuyejinghong/field-lab"><strong data-i18n="footer.fieldlab.name">实战工坊 Field Lab</strong></a>
-            <span data-i18n="footer.fieldlab.desc">从实战中整理出的通用 Agent 工具，例如代码审查标准、可维护性记分卡。</span></p>
-          <p><a href="https://github.com/liuyejinghong/field-lab" class="footer-link" data-i18n="footer.fieldlab.link">github.com/liuyejinghong/field-lab</a></p>
+            — <span data-i18n="footer.fieldlab.desc">提炼自一线研发的通用 Agent 工程工具与代码审查基线。</span></p>
         </div>
         <div class="footer-note">
-          <p data-i18n="footer.private">题目与评分材料不公开，避免进入训练数据或被针对性优化。</p>
-          <p class="footer-version"><span data-i18n="footer.site_version">网站</span> v1.5.1 · <span data-i18n="footer.bench_version">题库</span> 0.5.0</p>
+          <p data-i18n="footer.private">题目场景、隐藏测试与标准答案保持私密，防止数据污染与针对性刷榜。</p>
+          <p class="footer-version num"><span data-i18n="footer.site_version">站点</span> v2.0.0 · <span data-i18n="footer.bench_version">题库</span> 0.6.0 · <span data-i18n="meta.updated">更新于</span> <time datetime="2026-11-30">2026-11-30</time></p>
         </div>
       </footer>
     </div>

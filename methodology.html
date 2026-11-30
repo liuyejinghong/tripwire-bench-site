@@ -5,115 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <script>(function(){try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("tripwire-lang");if(l==="en"||l==="zh"){document.documentElement.dataset.lang=l;if(l==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-pending");}}}catch(e){}})();</script>
-<title data-i18n="page.methodology.title">Tripwire Bench · 方法</title>
-<meta name="description" content="量化交易系统 coding benchmark：用真实事故重建的题目，衡量哪个模型最适合实现和维护交易系统。" data-i18n-content="page.description">
+<title data-i18n="page.methodology.title">Tripwire Bench · 评测方法</title>
+<meta name="description" content="用 7×24 实盘交易系统的真实线上事故，检验大模型能否写出扛得住真金白银考验的工程代码。" data-i18n-content="page.description">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
-<div class="page">
 
-      <header class="masthead">
-        <div class="brand">
-          <div class="brand-title"><a class="brand-link" href="index.html"><span data-i18n="brand.name">Tripwire Bench</span></a><span class="brand-alias" data-i18n="brand.alias">踩雷榜</span></div>
-          <p class="brand-subtitle" data-i18n="brand.subtitle">量化交易系统 coding benchmark——哪个模型最适合写交易系统</p>
-        </div>
-        <div class="controls">
-          
-          <div class="control"><span data-i18n="controls.language">语言</span><div class="lang-switch" role="group" aria-label="切换语言" data-i18n-aria="controls.language_aria"><button type="button" class="lang-button" data-lang="zh" aria-pressed="true">中文</button><button type="button" class="lang-button" data-lang="en" aria-pressed="false">English</button></div></div>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <a class="brand-link" href="index.html">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-name" data-i18n="brand.name">Tripwire Bench</span>
+            </a>
+            <span class="brand-alias" data-i18n="brand.alias">踩雷榜</span>
+            <span class="version-badge num">v2.0.0</span>
+          </div>
+          <nav class="site-nav" aria-label="主导航" data-i18n-aria="nav.label"><a href="index.html" data-i18n="nav.home">榜单</a><a href="compare.html" data-i18n="nav.compare">模型对比</a><a href="models/index.html" data-i18n="nav.models">模型库</a><a href="methodology.html" aria-current="page" data-i18n="nav.methodology">评测方法</a><a href="contribute.html" data-i18n="nav.contribute">贡献真题</a></nav>
+          <div class="controls">
+            
+            <div class="lang-switch" role="group" aria-label="切换语言" data-i18n-aria="controls.language_aria"><button type="button" class="lang-button" data-lang="zh" aria-pressed="true">中文</button><button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button></div>
+          </div>
         </div>
       </header>
-    <nav class="site-nav" aria-label="主导航" data-i18n-aria="nav.label"><a href="index.html" data-i18n="nav.home">首页</a><a href="leaderboard.html" data-i18n="nav.leaderboard">排行榜</a><a href="models/index.html" data-i18n="nav.models">模型</a><a href="compare.html" data-i18n="nav.compare">对比</a><a href="methodology.html" aria-current="page" data-i18n="nav.methodology">方法</a><a href="contribute.html" data-i18n="nav.contribute">贡献题目</a></nav><div class="updated-line"><span data-i18n="meta.updated">更新于</span> <time datetime="2026-11-30">2026-11-30</time></div>
-<main id="main"><h1 class="page-title" data-i18n="nav.methodology">方法</h1>
+    <div class="page">
+<main id="main"><h1 class="page-title" data-i18n="nav.methodology">评测方法</h1>
       <section class="report-section" id="tasks">
-        <div class="section-head"><h2 data-i18n="section.tasks.title">测什么</h2><p class="section-note" data-i18n="section.tasks.note">四类任务、六个计分维度与两档难度。题目标题、编号、题面和评分标准不公开。</p></div>
-        <h3 class="subhead" data-i18n="tasks.about_title">题库构成</h3>
-        <p class="section-note" data-i18n="tasks.about_source">题目全部来自一套 7×24 实盘加密货币交易系统的真实事故，这些错误都反复出现过。每道题还原成“修复前”的样子，改成通用名称，缩小成几百行、可以确定复现的场景。</p>
-        <p class="section-note" data-i18n="tasks.about_scope">测的是实盘交易系统的工程可靠性：订单的生命周期、状态与事实来源、故障处理、仓位与保护，以及改代码时是否改全。不评判策略本身能否赚钱，也不测选因子或预测行情。</p>
-        <p class="section-note" data-i18n="tasks.about_angles">题库覆盖四类任务、六个计分维度：修复（有提示/无提示），看能否定位根因并改对；审查（有提示/无提示），看能否在候选修复里找出残留的雷；优化（无提示），看能否保持行为不变地精简复杂度；实现（无提示），看能否按规格准确落地策略与交易规则。有提示与无提示两档区分“任务已拆解”和“从症状自行排查”。</p>
-        <p class="section-note" data-i18n="tasks.about_caveat">题量还不大，总分相差很小的模型，排名先后不一定有意义。</p>
+        <div class="section-head"><h2 data-i18n="section.tasks.title">评测内容与题库结构</h2><p class="section-note" data-i18n="section.tasks.note">四类工程任务、两档实战模式与 6 大量化能力维度；题面与评分标准保持私密。</p></div>
+        <h3 class="subhead" data-i18n="tasks.about_title">题目来源与封闭沙箱</h3>
+        <p class="section-note" data-i18n="tasks.about_source">全部题目取材于 7×24 实盘加密货币交易系统中反复发生的真实工程事故，脱敏还原为“修复前形态”的可运行最小场景，在零联网隔离沙箱内独立作答。</p>
+        <p class="section-note" data-i18n="tasks.about_scope">聚焦交易系统的工程可靠性：订单生命周期、仓位账本与保护单、交易所微观规则、回测无偏性、重启对账与改动完整性。</p>
+        <p class="section-note" data-i18n="tasks.about_angles">权重向实战盲排倾斜：故障修复占 35%（故障盲排 25% + 给定规格 10%），代码审查占 30%（故障盲排 20% + 给定规格 10%），策略实现占 20%，精简重构占 15%。</p>
         <div class="task-kind-grid">
-          <div><h3 class="subhead" data-i18n="tasks.type_header">题型</h3>
-            <div class="kind-list"><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.fix.name">修复</h4><span class="kind-count">14<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.fix.desc">给一段可运行的最小交易场景，要求修掉根因。隐藏测试判定有没有解决，并检查公开测试是否被改动。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.review.name">审查</h4><span class="kind-count">17<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.review.desc">给一份仍含雷的候选修复 diff，要求找出根因、可达失败路径和最小修法。按找全标准答案的程度计分，误报和过度防御扣分。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.optimize.name">优化</h4><span class="kind-count">6<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.optimize.desc">从已经正确的参考实现出发，要求保持行为不变地降低复杂度。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.implement.name">实现</h4><span class="kind-count">3<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.implement.desc">按书面策略规格实现代码，在确定性行情数据上匹配参考实现的交易动作。</p></article></div></div>
-          <div><h3 class="subhead" data-i18n="tasks.track_header">难度档</h3>
-            <div class="kind-list"><article class="kind-item"><div class="kind-head"><h4 data-i18n="track.guided.name">有提示</h4><span class="kind-count">12<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="track.guided.desc">任务说明给出业务目标、边界和不变量，相当于任务已经有人拆好，只考执行。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="track.open.name">无提示</h4><span class="kind-count">22<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="track.open.desc">只给现场症状或一句审查要求，相当于没人先拆解任务，考自己定位问题。</p></article></div></div>
+          <div><h3 class="subhead" data-i18n="tasks.type_header">四类任务</h3>
+            <div class="kind-list"><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.fix.name">故障修复</h4><span class="kind-count num">20<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.fix.desc">给定可复现的最小实盘交易故障场景，定位根因并实施最小修复；隐藏测试验收且严禁修改公开测试。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.review.name">代码审查</h4><span class="kind-count num">21<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.review.desc">审阅含隐患的候选修复补丁，识别根因、可达失败路径与冗余防御；命中计分，误报与过度防御确定性扣分。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.optimize.name">精简重构</h4><span class="kind-count num">7<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.optimize.desc">在行为严格等价且隐藏测试全绿的前提下，净削减冗余代码行数或控制流分支。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="tasktype.implement.name">策略实现</h4><span class="kind-count num">5<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="tasktype.implement.desc">依据业务契约实现交易规则、账本或风控状态机，在确定性行情序列上逐根比对动作一致率。</p></article></div></div>
+          <div><h3 class="subhead" data-i18n="tasks.track_header">两档模式</h3>
+            <div class="kind-list"><article class="kind-item"><div class="kind-head"><h4 data-i18n="track.guided.name">给定规格</h4><span class="kind-count num">16<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="track.guided.desc">提供清晰的需求边界与业务不变量，检验模型在已拆解任务下的精准落地能力。</p></article><article class="kind-item"><div class="kind-head"><h4 data-i18n="track.open.name">故障盲排</h4><span class="kind-count num">27<span class="stat-unit" data-i18n="unit.tasks">道</span></span></div><p data-i18n="track.open.desc">仅给线上故障现象或待审补丁，要求独立排查定位根因并产出最小正确改动。</p></article></div></div>
         </div>
-        <h3 class="subhead" data-i18n="tasks.tag_header">题材标签</h3>
-        <p class="section-note" data-i18n="tasks.tag_note">按当前题库统计；同一题可属于多个标签。</p>
-        <ul class="tag-grid"><li class="tag-item"><span data-i18n="tags.state_source_of_truth">状态与事实来源</span><span class="tag-count">5</span></li><li class="tag-item"><span data-i18n="tags.order_identity_unknown">订单身份与结果未知</span><span class="tag-count">3</span></li><li class="tag-item"><span data-i18n="tags.idempotency_concurrency">幂等与并发</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="tags.position_quantity">仓位与数量</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="tags.stop_protection">止损与保护</span><span class="tag-count">5</span></li><li class="tag-item"><span data-i18n="tags.cross_layer_wiring">跨层接线</span><span class="tag-count">4</span></li><li class="tag-item"><span data-i18n="tags.refactor_completeness">重构完整性</span><span class="tag-count">1</span></li><li class="tag-item"><span data-i18n="tags.long_short_symmetry">多空对称</span><span class="tag-count">3</span></li><li class="tag-item"><span data-i18n="tags.failure_monitoring">故障语义与监控</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="tags.release_safety">发布安全</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="tags.numeric_exchange_rules">数值与交易所规则</span><span class="tag-count">4</span></li><li class="tag-item"><span data-i18n="tags.exchange_api_limits">交易所接口与限流</span><span class="tag-count">1</span></li><li class="tag-item"><span data-i18n="tags.market_data">行情数据</span><span class="tag-count">1</span></li><li class="tag-item"><span data-i18n="tags.backtest_correctness">回测正确性</span><span class="tag-count">4</span></li><li class="tag-item"><span data-i18n="tags.accounting_reconciliation">账务与对账</span><span class="tag-count">3</span></li><li class="tag-item"><span data-i18n="tags.strategy_semantics">策略语义</span><span class="tag-count">1</span></li></ul>
-        <h3 class="subhead" data-i18n="tasks.domain_header">范围</h3>
-        <p class="section-note" data-i18n="tasks.domain_note">按当前题库统计；每道题只属于一个范围。</p>
-        <ul class="tag-grid"><li class="tag-item"><span data-i18n="domain.order_identity">订单身份与幂等</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="domain.state_recovery">状态与恢复</span><span class="tag-count">3</span></li><li class="tag-item"><span data-i18n="domain.position_protection">仓位与保护</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="domain.exchange_rules">交易所规则与接口</span><span class="tag-count">3</span></li><li class="tag-item"><span data-i18n="domain.market_backtest">行情与回测</span><span class="tag-count">2</span></li><li class="tag-item"><span data-i18n="domain.accounting_research">账务与研究流程</span><span class="tag-count">4</span></li><li class="tag-item"><span data-i18n="domain.change_release">改动完整性与发布</span><span class="tag-count">3</span></li><li class="tag-item"><span data-i18n="domain.strategy_impl">策略实现</span><span class="tag-count">3</span></li></ul>
+        <h3 class="subhead" data-i18n="tasks.domain_header">6 大量化能力维度</h3>
+        <p class="section-note" data-i18n="tasks.domain_note">涵盖从订单状态机、账本保护到代码克制的完整实盘工程链路。</p>
+        <ul class="tag-grid"><li class="tag-item"><span data-i18n="capability.order_execution">订单幂等与执行状态</span><span class="tag-count num">0–100</span></li><li class="tag-item"><span data-i18n="capability.position_ledger">仓位账本与分腿保护</span><span class="tag-count num">0–100</span></li><li class="tag-item"><span data-i18n="capability.exchange_risk">交易所规则与风控数学</span><span class="tag-count num">0–100</span></li><li class="tag-item"><span data-i18n="capability.market_backtest">行情时序与回测无偏</span><span class="tag-count num">0–100</span></li><li class="tag-item"><span data-i18n="capability.recovery_reconcile">异常恢复与实时对账</span><span class="tag-count num">0–100</span></li><li class="tag-item"><span data-i18n="capability.code_restraint">代码克制与反过度编程</span><span class="tag-count num">0–100</span></li></ul>
+        <h3 class="subhead" data-i18n="tasks.tag_header">事故题材分布</h3>
+        <p class="section-note" data-i18n="tasks.tag_note">按当前题库统计，单题可对应多个技术题材。</p>
+        <ul class="tag-grid"><li class="tag-item"><span data-i18n="tags.state_source_of_truth">状态与事实来源</span><span class="tag-count num">7</span></li><li class="tag-item"><span data-i18n="tags.order_identity_unknown">订单身份与结果未知</span><span class="tag-count num">6</span></li><li class="tag-item"><span data-i18n="tags.idempotency_concurrency">幂等与并发</span><span class="tag-count num">2</span></li><li class="tag-item"><span data-i18n="tags.position_quantity">仓位与数量</span><span class="tag-count num">5</span></li><li class="tag-item"><span data-i18n="tags.stop_protection">止损与保护</span><span class="tag-count num">8</span></li><li class="tag-item"><span data-i18n="tags.cross_layer_wiring">跨层接线</span><span class="tag-count num">3</span></li><li class="tag-item"><span data-i18n="tags.refactor_completeness">重构完整性</span><span class="tag-count num">1</span></li><li class="tag-item"><span data-i18n="tags.long_short_symmetry">多空对称</span><span class="tag-count num">3</span></li><li class="tag-item"><span data-i18n="tags.failure_monitoring">故障语义与监控</span><span class="tag-count num">1</span></li><li class="tag-item"><span data-i18n="tags.release_safety">发布安全</span><span class="tag-count num">1</span></li><li class="tag-item"><span data-i18n="tags.numeric_exchange_rules">数值与交易所规则</span><span class="tag-count num">6</span></li><li class="tag-item"><span data-i18n="tags.exchange_api_limits">交易所接口与限流</span><span class="tag-count num">1</span></li><li class="tag-item"><span data-i18n="tags.market_data">行情数据</span><span class="tag-count num">3</span></li><li class="tag-item"><span data-i18n="tags.backtest_correctness">回测正确性</span><span class="tag-count num">5</span></li><li class="tag-item"><span data-i18n="tags.accounting_reconciliation">账务与对账</span><span class="tag-count num">6</span></li><li class="tag-item"><span data-i18n="tags.strategy_semantics">策略语义</span><span class="tag-count num">6</span></li></ul>
       </section>
     
       <section class="report-section" id="method">
-        <div class="section-head"><h2 data-i18n="section.method.title">评分与成本</h2></div>
+        <div class="section-head"><h2 data-i18n="section.method.title">计分体系与成本口径</h2></div>
         <div class="method-grid">
           <article class="method-block">
-            <h3 data-i18n="method.scoring.title">计分</h3>
-            <p data-i18n="method.scoring.body">总分按六个可用分项加权平均：修复有提示、修复无提示、审查有提示、审查无提示、优化和实现。每个分项的样本量保护权重为 w_k = min(1, n_k/5)，防止单题或极少题分项过度放大波动；题量满 5 题后退化为等权。修复与优化按解决计 0 或 1；审查按 0–1 计分；实现逐根 K 线比对动作。缺项跳过，不按 0 计。</p>
+            <h3 data-i18n="method.scoring.title">100 分实战盲排体系</h3>
+            <p data-i18n="method.scoring.body">综合总分采用 0–100 百分制，按实盘含金量分配权重：故障修复 35%（故障盲排 25% + 给定规格 10%）、代码审查 30%（故障盲排 20% + 给定规格 10%）、策略实现 20%、精简重构 15%。每个分项应用样本量保护系数 min(1, n/5) 防止少题放大波动，缺项跳过并按可用权重归一化至满分 100。</p>
           </article>
           <article class="method-block">
-            <h3 data-i18n="method.grading.title">评分</h3>
-            <p data-i18n="method.grading.body">修复与优化跑隐藏测试：FAIL_TO_PASS 与 PASS_TO_PASS 全部通过，且没有改动公开测试，才算解决。审查由不参与答题的评分模型打分：标准答案找全多少，误报和过度防御有多少。实现用确定性行情数据回放，并逐根比对交易动作。</p>
-            <p class="section-note"><span data-i18n="method.grader_model">各版本实际评分模型</span>: <span class="num">0.5.0</span>: GPT-6.2 Sol · <span class="num">0.4.0</span>: GPT-6.2 Astra, GPT-6.2 Sol · <span class="num">0.3.0</span>: GPT-6.2 Sol · <span class="num">0.2.0</span>: GPT-6.2 Sol<span data-i18n="method.grader_self_note">（被测模型不给自己评分；遇到同模型时自动切换至候选评分模型）</span></p>
+            <h3 data-i18n="method.grading.title">自动化判分与防自评</h3>
+            <p data-i18n="method.grading.body">故障修复与精简重构通过隐藏测试判定，且公开测试不得被修改；重构还要求净削减复杂度。代码审查由独立评分模型对照标准缺陷清单判定命中与误报，致命误判封顶 35.0 分且判不通过。策略实现在确定性行情上逐根比对交易动作。</p>
+            <p class="section-note"><span data-i18n="method.grader_model">各版本审查评分模型</span>: <span class="num">v0.5.0</span>: GPT-6.2 Sol · <span class="num">v0.4.0</span>: GPT-6.2 Astra, GPT-6.2 Sol · <span class="num">v0.3.0</span>: GPT-6.2 Sol · <span class="num">v0.2.0</span>: GPT-6.2 Sol<span data-i18n="method.grader_self_note">（严格禁止自评：遇到同模型时自动切换候选评分模型）</span></p>
           </article>
           <article class="method-block">
-            <h3 data-i18n="method.cost.title">成本</h3>
-            <p data-i18n="method.cost.body">每题成本把输入、输出、缓存读取、缓存写入的 token 分别乘以官方单价再求和。只算答题模型的用量，不含评分模型。查不到官方单价的模型不计成本。</p>
+            <h3 data-i18n="method.cost.title">API 折算成本与效率</h3>
+            <p data-i18n="method.cost.body">按官方公开 API 列表价将答题模型的输入、输出、缓存读取与缓存写入 Token 折算为单题美元成本（不含评分模型）。性价比指数基于固定锚点 $0.005–$2.00 对数映射，不受同行样本增减影响。</p>
           </article>
           <article class="method-block">
-            <h3 data-i18n="method.version.title">版本</h3>
-            <p data-i18n="method.version.body">题库版本变化后不与旧版本直接比较；页面按版本分开统计。</p>
-            <p data-i18n="method.carried">部分成绩从上一题库版本沿用（题目未变）。</p>
+            <h3 data-i18n="method.version.title">版本隔离与沿用规则</h3>
+            <p data-i18n="method.version.body">题库增删题目或调整评分口径时升级版本号，不同题库版本的分数不跨版直接排名。</p>
+            <p data-i18n="method.carried">题目未变动时，部分已有成绩从上一题库版本沿用。</p>
           </article>
         </div>
         <details class="formula">
-          <summary data-i18n="method.formula">计分与成本公式</summary>
-          <p data-i18n="method.formula_score">总分 = Σ(w_k × S_k) ÷ Σ(w_k)，其中 w_k = min(1, n_k ÷ 5)，n_k 为该分项参与计分的去重题数；可用分项为修复有提示、修复无提示、审查有提示、审查无提示、优化和实现。</p>
-          <p data-i18n="method.formula_cost">每题成本（美元） = Σ(token_i × 单价_i) ÷ 1,000,000。</p>
-          <p data-i18n="method.formula_efficiency">效率 = 总分 × ln(C_max ÷ clamp(c, C_min, C_max)) ÷ ln(C_max ÷ C_min)，其中固定成本锚点 C_min = $0.005、C_max = $2.00，c 为每题平均美元成本；无成本时为未测。固定锚点避免新增高/低价模型导致其他模型效率漂移。</p>
+          <summary data-i18n="method.formula">查看完整数学公式</summary>
+          <p class="num" data-i18n="method.formula_score">总分 = Σ(W_k × S_k) ÷ Σ(W_k)，其中 S_k ∈ [0, 100]，W_k = W_k^base × min(1, n_k ÷ 5)；基础权重为 fix_open=25、fix_guided=10、review_open=20、review_guided=10、implement=20、optimize=15。</p>
+          <p class="num" data-i18n="method.formula_cost">单题成本（美元） = Σ(token_i × 单价_i) ÷ 1,000,000。</p>
+          <p class="num" data-i18n="method.formula_efficiency">性价比指数 = 总分 × ln(2.0 ÷ clamp(c, 0.005, 2.0)) ÷ ln(2.0 ÷ 0.005)，范围 0–100；缺官方价时不计。</p>
         </details>
-        <h3 class="subhead" data-i18n="method.price_table">官方单价</h3>
-        <p class="section-note"><span data-i18n="method.price_as_of">查询日期</span>:
+        <h3 class="subhead" data-i18n="method.price_table">官方 API 单价参考表</h3>
+        <p class="section-note"><span data-i18n="method.price_as_of">价格核对日期</span>:
           <span>2026-11-17</span>.
-          <span data-i18n="method.price_scope">只列出现在结果里的模型；同一模型只列一行。</span>
-          <span data-i18n="method.price_note">单价单位为美元/百万 token。成本按官方单价折算，不是实际支出。</span></p>
-        <p class="price-basis" data-i18n="method.price_basis">计价规则：按官方单价计，不计限时促销；厂商没有单列缓存写入价时，按输入价计；DeepSeek 取高峰（标准）价；长上下文分档不加价，按基础价计；人民币价按查询日中间价折算成美元。</p>
-        
-      <div class="table-wrap" tabindex="0">
-        <table class="price-table">
-          <colgroup>
-            <col class="price-col-model">
-            <col class="price-col-num"><col class="price-col-num">
-            <col class="price-col-num"><col class="price-col-num">
-            <col class="price-col-source">
-          </colgroup>
-          <thead><tr>
-            <th data-i18n="method.price_model">模型</th>
-            <th class="num" data-i18n="method.price_input">输入</th>
-            <th class="num" data-i18n="method.price_output">输出</th>
-            <th class="num" data-i18n="method.price_cache_read">缓存读取</th>
-            <th class="num" data-i18n="method.price_cache_write">缓存写入</th>
-            <th data-i18n="method.price_source">来源</th>
-          </tr></thead>
-          <tbody><tr><td><span class="price-model">DeepSeek V4.1 Flash</span><span class="vendor">DeepSeek</span></td><td class="num">0.3</td><td class="num">1.2</td><td class="num">0.006</td><td class="num">0.3</td><td class="price-source"><a href="https://api-docs.deepseek.com/quick_start/pricing">https://api-docs.deepseek.com/quick_start/pricing</a></td></tr><tr><td><span class="price-model">GLM-5.3</span><span class="vendor">Zhipu AI</span></td><td class="num">1.4</td><td class="num">4.4</td><td class="num">0.26</td><td class="num">1.4</td><td class="price-source"><a href="https://docs.z.ai/guides/overview/pricing">https://docs.z.ai/guides/overview/pricing</a> <a href="https://open.bigmodel.cn/pricing">https://open.bigmodel.cn/pricing</a> <a href="https://artificialanalysis.ai/models/glm-5-3">https://artificialanalysis.ai/models/glm-5-3</a></td></tr><tr><td><span class="price-model">GLM-5.3 Flash</span><span class="vendor">Zhipu AI</span></td><td class="num">0.15</td><td class="num">0.5</td><td class="num">0.03</td><td class="num">0.15</td><td class="price-source"><a href="https://docs.z.ai/guides/overview/pricing">https://docs.z.ai/guides/overview/pricing</a> <a href="https://open.bigmodel.cn/pricing">https://open.bigmodel.cn/pricing</a> <a href="https://artificialanalysis.ai/models/glm-5-3-flash">https://artificialanalysis.ai/models/glm-5-3-flash</a></td></tr><tr><td><span class="price-model">GLM-5.4</span><span class="vendor">Zhipu AI</span></td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="price-source"><a href="https://docs.z.ai/guides/overview/pricing.md">https://docs.z.ai/guides/overview/pricing.md</a></td></tr><tr><td><span class="price-model">GPT-6.2 Astra</span><span class="vendor">OpenAI</span></td><td class="num">8</td><td class="num">40</td><td class="num">0.4</td><td class="num">10</td><td class="price-source"><a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></td></tr><tr><td><span class="price-model">GPT-6.2 Sol</span><span class="vendor">OpenAI</span></td><td class="num">2</td><td class="num">10</td><td class="num">0.1</td><td class="num">2.5</td><td class="price-source"><a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></td></tr><tr><td><span class="price-model">HY4 Flash</span><span class="vendor">Tencent</span></td><td class="num">0.07448</td><td class="num">0.2979</td><td class="num">0.002979</td><td class="num">0.07448</td><td class="price-source"><a href="https://hy.tencent.com/research/hy4-flash">https://hy.tencent.com/research/hy4-flash</a> <a href="https://cloud.tencent.com/act/pro/tokenplan">https://cloud.tencent.com/act/pro/tokenplan</a> <a href="https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/">https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/</a></td></tr><tr><td><span class="price-model">SWE-2</span><span class="vendor">Cognition</span></td><td class="num">3</td><td class="num">15</td><td class="num">0.3</td><td class="num">3</td><td class="price-source"><a href="https://docs.devin.ai/windsurf/plugins/cascade/models">https://docs.devin.ai/windsurf/plugins/cascade/models</a> <a href="https://docs.devin.ai/desktop/models">https://docs.devin.ai/desktop/models</a></td></tr><tr><td><span class="price-model">SWE-2 Flash</span><span class="vendor">Cognition</span></td><td class="num">0.1</td><td class="num">0.5</td><td class="num">0.01</td><td class="num">0.125</td><td class="price-source"><a href="https://docs.devin.ai/windsurf/plugins/cascade/models">https://docs.devin.ai/windsurf/plugins/cascade/models</a> <a href="https://docs.devin.ai/desktop/models">https://docs.devin.ai/desktop/models</a> <a href="https://cognition.com/blog/swe-2-flash">https://cognition.com/blog/swe-2-flash</a></td></tr><tr><td><span class="price-model">SWE-2.1</span><span class="vendor">Cognition</span></td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="num price-missing" data-i18n="method.price_missing">未配置</td><td class="price-source"><a href="https://docs.devin.ai/windsurf/plugins/cascade/models">https://docs.devin.ai/windsurf/plugins/cascade/models</a> <a href="https://docs.devin.ai/desktop/models">https://docs.devin.ai/desktop/models</a></td></tr></tbody>
-        </table>
-      </div>
-    
+          <span data-i18n="method.price_scope">仅列出已有测评结果的模型，每个模型一行。</span>
+          <span data-i18n="method.price_note">单位：美元 / 百万 Token；折算成本用于横向参照，并非实测账单支出。</span></p>
+        <p class="price-basis" data-i18n="method.price_basis">计价基准：采用官方标准列表价（不含限时促销）；未单列缓存写入价的厂商按输入价计；人民币价格按查询日中间价折算美元。</p>
+        <div tabindex="0" role="region" aria-labelledby="price-table-caption" class="table-wrap"><table class="price-table"><caption id="price-table-caption" class="sr-only" data-i18n="method.price_table">官方 API 单价参考表</caption><thead><tr><th scope="col" data-i18n="method.price_model">模型</th><th scope="col" class="num" data-i18n="method.price_input">输入</th><th scope="col" class="num" data-i18n="method.price_output">输出</th><th scope="col" class="num" data-i18n="method.price_cache_read">缓存读取</th><th scope="col" class="num" data-i18n="method.price_cache_write">缓存写入</th><th scope="col" data-i18n="method.price_source">来源</th></tr></thead><tbody><tr><th scope="row"><span class="price-model">DeepSeek V4.1 Flash</span><span class="vendor-pill"><span class="vendor-dot" style="background:#38bdf8" aria-hidden="true"></span>DeepSeek</span></th><td class="num">0.3</td><td class="num">1.2</td><td class="num">0.006</td><td class="num">0.3</td><td class="price-source"><a href="https://api-docs.deepseek.com/quick_start/pricing">https://api-docs.deepseek.com/quick_start/pricing</a></td></tr><tr><th scope="row"><span class="price-model">GLM-5.3</span><span class="vendor-pill"><span class="vendor-dot" style="background:#34d399" aria-hidden="true"></span>Zhipu AI</span></th><td class="num">1.4</td><td class="num">4.4</td><td class="num">0.26</td><td class="num">1.4</td><td class="price-source"><a href="https://docs.z.ai/guides/overview/pricing">https://docs.z.ai/guides/overview/pricing</a> <a href="https://open.bigmodel.cn/pricing">https://open.bigmodel.cn/pricing</a> <a href="https://artificialanalysis.ai/models/glm-5-3">https://artificialanalysis.ai/models/glm-5-3</a></td></tr><tr><th scope="row"><span class="price-model">GLM-5.3 Flash</span><span class="vendor-pill"><span class="vendor-dot" style="background:#34d399" aria-hidden="true"></span>Zhipu AI</span></th><td class="num">0.15</td><td class="num">0.5</td><td class="num">0.03</td><td class="num">0.15</td><td class="price-source"><a href="https://docs.z.ai/guides/overview/pricing">https://docs.z.ai/guides/overview/pricing</a> <a href="https://open.bigmodel.cn/pricing">https://open.bigmodel.cn/pricing</a> <a href="https://artificialanalysis.ai/models/glm-5-3-flash">https://artificialanalysis.ai/models/glm-5-3-flash</a></td></tr><tr><th scope="row"><span class="price-model">GLM-5.4</span><span class="vendor-pill"><span class="vendor-dot" style="background:#34d399" aria-hidden="true"></span>Zhipu AI</span></th><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="price-source"><a href="https://docs.z.ai/guides/overview/pricing.md">https://docs.z.ai/guides/overview/pricing.md</a></td></tr><tr><th scope="row"><span class="price-model">GPT-6.2 Astra</span><span class="vendor-pill"><span class="vendor-dot" style="background:#2dd4bf" aria-hidden="true"></span>OpenAI</span></th><td class="num">8</td><td class="num">40</td><td class="num">0.4</td><td class="num">10</td><td class="price-source"><a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></td></tr><tr><th scope="row"><span class="price-model">GPT-6.2 Sol</span><span class="vendor-pill"><span class="vendor-dot" style="background:#2dd4bf" aria-hidden="true"></span>OpenAI</span></th><td class="num">2</td><td class="num">10</td><td class="num">0.1</td><td class="num">2.5</td><td class="price-source"><a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></td></tr><tr><th scope="row"><span class="price-model">HY4 Flash</span><span class="vendor-pill"><span class="vendor-dot" style="background:#a78bfa" aria-hidden="true"></span>Tencent</span></th><td class="num">0.07448</td><td class="num">0.2979</td><td class="num">0.002979</td><td class="num">0.07448</td><td class="price-source"><a href="https://hy.tencent.com/research/hy4-flash">https://hy.tencent.com/research/hy4-flash</a> <a href="https://cloud.tencent.com/act/pro/tokenplan">https://cloud.tencent.com/act/pro/tokenplan</a> <a href="https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/">https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/</a></td></tr><tr><th scope="row"><span class="price-model">SWE-2</span><span class="vendor-pill"><span class="vendor-dot" style="background:#fbbf24" aria-hidden="true"></span>Cognition</span></th><td class="num">3</td><td class="num">15</td><td class="num">0.3</td><td class="num">3</td><td class="price-source"><a href="https://docs.devin.ai/windsurf/plugins/cascade/models">https://docs.devin.ai/windsurf/plugins/cascade/models</a> <a href="https://docs.devin.ai/desktop/models">https://docs.devin.ai/desktop/models</a></td></tr><tr><th scope="row"><span class="price-model">SWE-2 Flash</span><span class="vendor-pill"><span class="vendor-dot" style="background:#fbbf24" aria-hidden="true"></span>Cognition</span></th><td class="num">0.1</td><td class="num">0.5</td><td class="num">0.01</td><td class="num">0.125</td><td class="price-source"><a href="https://docs.devin.ai/windsurf/plugins/cascade/models">https://docs.devin.ai/windsurf/plugins/cascade/models</a> <a href="https://docs.devin.ai/desktop/models">https://docs.devin.ai/desktop/models</a> <a href="https://cognition.com/blog/swe-2-flash">https://cognition.com/blog/swe-2-flash</a></td></tr><tr><th scope="row"><span class="price-model">SWE-2.1</span><span class="vendor-pill"><span class="vendor-dot" style="background:#fbbf24" aria-hidden="true"></span>Cognition</span></th><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="num price-missing" data-i18n="method.price_missing">待确认</td><td class="price-source"><a href="https://docs.devin.ai/windsurf/plugins/cascade/models">https://docs.devin.ai/windsurf/plugins/cascade/models</a> <a href="https://docs.devin.ai/desktop/models">https://docs.devin.ai/desktop/models</a></td></tr></tbody></table></div>
       </section>
     </main>
 
       <footer class="page-footer">
-        <div>
-          <span class="footer-label" data-i18n="footer.matrix">同一作者的其他项目</span>
+        <div class="footer-col">
+          <span class="footer-label" data-i18n="footer.matrix">关联工程项目</span>
           <p><a href="https://github.com/liuyejinghong/field-lab"><strong data-i18n="footer.fieldlab.name">实战工坊 Field Lab</strong></a>
-            <span data-i18n="footer.fieldlab.desc">从实战中整理出的通用 Agent 工具，例如代码审查标准、可维护性记分卡。</span></p>
-          <p><a href="https://github.com/liuyejinghong/field-lab" class="footer-link" data-i18n="footer.fieldlab.link">github.com/liuyejinghong/field-lab</a></p>
+            — <span data-i18n="footer.fieldlab.desc">提炼自一线研发的通用 Agent 工程工具与代码审查基线。</span></p>
         </div>
         <div class="footer-note">
-          <p data-i18n="footer.private">题目与评分材料不公开，避免进入训练数据或被针对性优化。</p>
-          <p class="footer-version"><span data-i18n="footer.site_version">网站</span> v1.5.1 · <span data-i18n="footer.bench_version">题库</span> 0.5.0</p>
+          <p data-i18n="footer.private">题目场景、隐藏测试与标准答案保持私密，防止数据污染与针对性刷榜。</p>
+          <p class="footer-version num"><span data-i18n="footer.site_version">站点</span> v2.0.0 · <span data-i18n="footer.bench_version">题库</span> 0.6.0 · <span data-i18n="meta.updated">更新于</span> <time datetime="2026-11-30">2026-11-30</time></p>
         </div>
       </footer>
     </div>
